@@ -4,68 +4,70 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bingo de Natal</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--verm:#c62828;--ouro:#ffd54f;--creme:#fff8e1;--verde:#2e7d32}
+:root{--verde:#0d3b1f;--verde-claro:#165a2f;--dourado:#c9a227;--dourado-claro:#e8c766;--vermelho:#9e1b1b;--creme:#f7f1e1;--texto:#2b2b2b}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#14672c,#0a3617 55%,#041a0c);color:var(--creme);min-height:100vh;overflow-x:hidden}
-.app{position:relative;z-index:1;max-width:520px;margin:auto;padding:34px 16px 16px;text-align:center}
-.titulo{font-family:"Cinzel Decorative",cursive;color:var(--ouro);margin:8px 0 4px;font-size:2.4em;line-height:1.1;animation:brilho 2.5s ease-in-out infinite}
-@keyframes brilho{0%,100%{text-shadow:0 0 8px rgba(255,213,79,.5),0 2px 0 #8a1c1c}50%{text-shadow:0 0 22px rgba(255,213,79,1),0 0 40px rgba(255,80,80,.5),0 2px 0 #8a1c1c}}
-.luzes{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:5;pointer-events:none}
-.luz{width:12px;height:12px;border-radius:50%;margin-top:6px;animation:piscar 1.2s infinite alternate}
-.luz:nth-child(3n+1){background:#ff5252;box-shadow:0 0 10px #ff5252}
-.luz:nth-child(3n+2){background:#ffd54f;box-shadow:0 0 10px #ffd54f}
-.luz:nth-child(3n){background:#69f0ae;box-shadow:0 0 10px #69f0ae}
-@keyframes piscar{from{opacity:.2;transform:scale(.8)}to{opacity:1;transform:scale(1.2)}}
-.neve{position:fixed;top:-20px;color:#fff;pointer-events:none;animation:cair linear infinite;z-index:0;opacity:.8}
+body{margin:0;font-family:"Cinzel",Georgia,serif;background:radial-gradient(ellipse at top,#1d6434 0%,var(--verde) 55%,#06200f 100%);color:var(--creme);min-height:100vh;overflow-x:hidden}
+.app{position:relative;z-index:1;max-width:500px;margin:auto;padding:44px 18px 28px;text-align:center}
+.titulo{font-family:"Cinzel Decorative",serif;color:var(--dourado-claro);font-size:2.3em;line-height:1.1;margin:10px 0 2px;text-shadow:0 2px 0 #5a4206}
+.subtitulo{font-size:.95em;letter-spacing:.12em;text-transform:uppercase;color:#d9cfae;margin:6px 0 0}
+.filete{width:120px;height:2px;margin:12px auto 18px;background:linear-gradient(90deg,transparent,var(--dourado-claro),transparent)}
+.luzes{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-around;z-index:5;pointer-events:none;padding-top:8px}
+.luz{width:9px;height:9px;border-radius:50%;animation:piscar 2.4s infinite ease-in-out alternate;opacity:.85}
+.luz:nth-child(3n+1){background:#e05555}
+.luz:nth-child(3n+2){background:#e8c766}
+.luz:nth-child(3n){background:#7fbf8e}
+@keyframes piscar{from{opacity:.25}to{opacity:1}}
+.flocos{position:fixed;top:-10px;width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none;z-index:0;animation:cair linear infinite}
 @keyframes cair{to{transform:translateY(110vh)}}
-.bola{position:fixed;top:-40px;width:22px;height:22px;border-radius:50%;pointer-events:none;z-index:0;opacity:.85;animation:bolaCair linear infinite;box-shadow:inset -4px -4px 6px rgba(0,0,0,.3)}
-@keyframes bolaCair{from{transform:translateY(0) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
-.tren{position:fixed;top:80px;left:-160px;font-size:34px;z-index:4;pointer-events:none;animation:passar 12s linear forwards}
+.rena{position:fixed;bottom:120px;left:-220px;width:170px;z-index:0;pointer-events:none;animation:passar 13s linear forwards,voar 1.6s ease-in-out infinite alternate}
 @keyframes passar{to{left:110vw}}
-.card{position:relative;background:var(--creme);color:#333;border-radius:14px;padding:20px 12px 12px;margin:12px 0;box-shadow:0 0 0 3px #d4a72c,0 0 0 6px #7a1515,0 0 25px rgba(255,213,79,.35)}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(#e53935,#b71c1c);border-radius:14px 14px 0 0}
+@keyframes voar{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.card{position:relative;background:var(--creme);color:var(--texto);border-radius:6px;padding:22px 14px 14px;margin:14px 0;box-shadow:0 0 0 1px var(--dourado),0 10px 24px rgba(0,0,0,.35)}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--vermelho);border-radius:6px 6px 0 0}
 .letras,.cartela{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.letras{font-family:"Cinzel Decorative",cursive;font-weight:bold;color:var(--verm);font-size:1.6em;margin-bottom:6px}
-.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:10px;background:#eee;font-size:1.1em;font-weight:bold;color:#333;transition:background .3s,color .3s}
-.c.marc{background:var(--verm);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
-.c.marc.novo{animation:pop .6s}
-@keyframes pop{0%{transform:scale(.4)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
-.c.livre{background:var(--ouro);font-size:1.6em;animation:estrela 1.6s ease-in-out infinite}
-@keyframes estrela{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
-.ultimo{font-size:4.2em;font-weight:bold;color:var(--ouro);margin:6px 0;min-height:1.1em;text-shadow:0 0 18px rgba(255,213,79,.6)}
-.ultimo.novo{animation:entrar .9s}
-@keyframes entrar{0%{transform:scale(0) rotate(-360deg);opacity:0}70%{transform:scale(1.2) rotate(10deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.letras{font-family:"Cinzel Decorative",serif;font-weight:900;color:var(--vermelho);font-size:1.5em;margin-bottom:8px}
+.c{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;background:#fff;border:1px solid #e4dccb;font-size:1.05em;font-weight:600;color:var(--texto);transition:background .3s,color .3s}
+.c.marc{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.c.marc.novo{animation:pop .5s}
+@keyframes pop{0%{transform:scale(.5)}60%{transform:scale(1.1)}100%{transform:scale(1)}}
+.c.livre{background:linear-gradient(#f2d77a,#d9b54a);border-color:#c9a227}
+.c.livre svg{width:22px;height:22px}
+.ultimo{font-family:"Cinzel Decorative",serif;font-size:3.6em;font-weight:900;color:var(--dourado-claro);margin:8px 0 2px;min-height:1.1em}
+.ultimo.novo{animation:entrar .8s}
+@keyframes entrar{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
 button{font-family:inherit}
-.principal{background:linear-gradient(#ffe082,#ffd54f);color:#333;border:none;border-radius:12px;padding:14px 20px;font-size:1.2em;font-weight:bold;cursor:pointer;width:100%;margin-top:10px;animation:pulsoBtn 2s infinite;transition:transform .1s}
-.principal:active{transform:scale(.97)}
-@keyframes pulsoBtn{0%,100%{box-shadow:0 0 8px rgba(255,213,79,.4)}50%{box-shadow:0 0 24px rgba(255,213,79,.9)}}
-.sec{background:transparent;color:var(--ouro);border:2px solid var(--ouro);border-radius:12px;padding:10px;width:100%;margin-top:10px;cursor:pointer}
-input{width:100%;padding:12px;font-size:1.1em;border-radius:10px;border:none;margin-top:8px}
-.hgrid{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;font-size:.75em}
-.hgrid button{padding:7px 0;border:none;border-radius:6px;background:var(--verde);color:#fff;cursor:pointer;transition:transform .15s}
-.hgrid button:not(:disabled):hover{transform:scale(1.15)}
-.hgrid button:disabled{background:var(--verm);opacity:.5;cursor:default}
-.premios{text-align:left;font-size:.95em;line-height:1.8}
-.btn-som{position:fixed;top:12px;right:12px;z-index:20;background:rgba(0,0,0,.35);border:2px solid var(--ouro);border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer}
-#overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;cursor:pointer}
+.principal{background:var(--dourado-claro);color:#2b2010;border:none;border-radius:6px;padding:15px 20px;font-size:1.1em;font-weight:600;letter-spacing:.14em;cursor:pointer;width:100%;margin-top:14px;transition:transform .1s,background .2s}
+.principal:hover{background:#f0d57f}
+.principal:active{transform:scale(.98)}
+.sec{background:transparent;color:var(--dourado-claro);border:1px solid var(--dourado);border-radius:6px;padding:10px;width:100%;margin-top:10px;cursor:pointer;letter-spacing:.06em}
+input{width:100%;padding:12px;font-size:1.05em;font-family:inherit;border-radius:6px;border:1px solid var(--dourado);margin-top:10px;background:#fffdf6}
+.hgrid{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;font-size:.72em}
+.hgrid button{padding:7px 0;border:1px solid #e4dccb;border-radius:4px;background:#fff;color:var(--texto);cursor:pointer}
+.hgrid button:disabled{background:var(--vermelho);border-color:var(--vermelho);color:#fff;opacity:.55;cursor:default}
+.premios{text-align:left;font-size:.92em;line-height:1.9;color:var(--texto)}
+.premios b{color:var(--vermelho);font-weight:600}
+.btn-som{position:fixed;top:14px;right:14px;z-index:20;background:rgba(0,0,0,.25);border:1px solid var(--dourado);border-radius:50%;width:40px;height:40px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:50;cursor:pointer;padding:20px}
 #overlay.ativo{display:flex}
-.caixa{font-size:120px;animation:tremer .5s ease-in-out infinite}
-@keyframes tremer{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
-.msg{font-family:"Cinzel Decorative",cursive;font-size:2em;color:var(--ouro);text-align:center;padding:0 20px;margin-top:10px;animation:entrar .8s}
-.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:60;pointer-events:none;animation:confCair linear forwards}
-@keyframes confCair{to{transform:translateY(110vh) rotate(720deg)}}
+.cartao-premio{background:var(--creme);color:var(--texto);border-radius:8px;padding:28px 22px;max-width:320px;text-align:center;box-shadow:0 0 0 1px var(--dourado),0 14px 30px rgba(0,0,0,.5);animation:entrar .5s}
+.cartao-premio svg{width:90px;height:90px}
+.msg{font-family:"Cinzel",serif;font-size:1.1em;margin:10px 0 0;line-height:1.5}
+.conf{position:fixed;top:-20px;width:8px;height:12px;z-index:60;pointer-events:none;animation:confCair linear forwards}
+@keyframes confCair{to{transform:translateY(110vh) rotate(540deg)}}
 </style>
 </head>
 <body>
 <div class="luzes" id="luzes"></div>
-<div id="neves"></div>
-<button class="btn-som" id="som" onclick="alternarSom()"></button>
+<div id="flocos"></div>
+<button class="btn-som" id="som" onclick="alternarSom()" aria-label="Som"></button>
 <div class="app" id="app"></div>
 <div id="overlay" onclick="fecharOverlay()">
-  <div class="caixa">🎁</div>
-  <div class="msg" id="msgPremio"></div>
+  <div class="cartao-premio">
+    <div id="selo"></div>
+    <p class="msg" id="msgPremio"></p>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -89,6 +91,15 @@ const PREMIOS = { linha: "Linha", coluna: "Coluna", cheia: "Cartela cheia" };
 const ORDEM_PREMIOS = ["cheia", "linha", "coluna"];
 const app = document.getElementById("app");
 
+/* ===== artes (SVG desenhado, sem emojis) ===== */
+const ARTE = {
+  estrela: `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.5 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6-4.9-4.5 6.6-.8z" fill="#7a1515"/></svg>`,
+  sino: (ligado) => `<svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3a5.5 5.5 0 0 0-5.5 5.5V13l-2 3h15l-2-3V8.5A5.5 5.5 0 0 0 12 3zM10 19a2 2 0 0 0 4 0" fill="none" stroke="#e8c766" stroke-width="1.8" stroke-linejoin="round"/>${ligado ? "" : '<line x1="4" y1="4" x2="20" y2="20" stroke="#e8c766" stroke-width="1.8"/>'}</svg>`,
+  presente: `<svg viewBox="0 0 100 100"><rect x="14" y="42" width="72" height="50" fill="#9e1b1b"/><rect x="10" y="30" width="80" height="16" fill="#c62828"/><rect x="44" y="30" width="12" height="62" fill="#e8c766"/><path d="M50 30C36 8 20 14 44 30M50 30C64 8 80 14 56 30" stroke="#c9a227" stroke-width="5" fill="none"/></svg>`,
+  rena: `<svg viewBox="0 0 220 110"><path d="M90 84L84 104M108 86L108 106M132 86L140 104M152 80L160 98" stroke="#7a4a24" stroke-width="5" stroke-linecap="round"/><ellipse cx="120" cy="70" rx="46" ry="19" fill="#b07a45"/><path d="M158 60L184 40L196 46L186 60Z" fill="#b07a45"/><ellipse cx="190" cy="50" rx="11" ry="8" fill="#b07a45"/><circle cx="200" cy="48" r="3" fill="#c62828"/><path d="M186 42L178 22M182 30L172 26M188 38L198 24M194 32L204 28" stroke="#5c3a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="100" y="48" width="36" height="22" rx="8" fill="#c62828"/><circle cx="117" cy="38" r="9" fill="#f5cba7"/><path d="M108 36Q117 4 134 34Z" fill="#c62828"/><circle cx="133" cy="31" r="4" fill="#fff"/><path d="M108 40Q117 58 128 40Q117 49 108 40Z" fill="#fff"/><path d="M116 52L160 56" stroke="#5c3a1a" stroke-width="1.5"/></svg>`
+};
+
+/* ===== estado ===== */
 let sorteados = [];
 let premios = {};
 let premiosAnteriores = null;
@@ -99,41 +110,29 @@ let modo = ehAnfitriao ? "anfitriao" : "entrada";
 let somLigado = localStorage.getItem("somNatal") !== "nao";
 let audioCtx = null;
 
-/* ===== efeitos de fundo ===== */
-function criarEfeitos() {
+/* ===== fundo ===== */
+function criarFundo() {
   const luzes = document.getElementById("luzes");
-  for (let i = 0; i < 18; i++) luzes.appendChild(document.createElement("span")).className = "luz";
-  const neves = document.getElementById("neves");
-  for (let i = 0; i < 25; i++) {
-    const f = document.createElement("span");
-    f.className = "neve";
-    f.textContent = "❄";
+  for (let i = 0; i < 14; i++) luzes.appendChild(document.createElement("span")).className = "luz";
+  const flocos = document.getElementById("flocos");
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement("div");
+    f.className = "flocos";
     f.style.left = Math.random() * 100 + "vw";
-    f.style.fontSize = (10 + Math.random() * 16) + "px";
-    f.style.animationDuration = (6 + Math.random() * 8) + "s";
-    f.style.animationDelay = (-Math.random() * 10) + "s";
-    neves.appendChild(f);
+    f.style.width = f.style.height = (3 + Math.random() * 4) + "px";
+    f.style.animationDuration = (8 + Math.random() * 8) + "s";
+    f.style.animationDelay = (-Math.random() * 12) + "s";
+    flocos.appendChild(f);
   }
-  const cores = ["#e53935", "#ffd54f", "#43a047", "#ffffff"];
-  for (let i = 0; i < 10; i++) {
-    const b = document.createElement("div");
-    b.className = "bola";
-    b.style.left = Math.random() * 100 + "vw";
-    b.style.background = cores[i % cores.length];
-    b.style.animationDuration = (8 + Math.random() * 6) + "s";
-    b.style.animationDelay = (-Math.random() * 10) + "s";
-    document.body.appendChild(b);
-  }
-  setTimeout(passarTren, 4000);
-  setInterval(passarTren, 30000);
-}
-
-function passarTren() {
-  const t = document.createElement("div");
-  t.className = "tren";
-  t.textContent = "🦌🛷🎅";
-  document.body.appendChild(t);
-  setTimeout(() => t.remove(), 12500);
+  const rena = document.createElement("div");
+  rena.className = "rena";
+  rena.innerHTML = ARTE.rena;
+  document.body.appendChild(rena);
+  setInterval(() => {
+    rena.style.animation = "none";
+    void rena.offsetWidth;
+    rena.style.animation = "";
+  }, 30000);
 }
 
 /* ===== som ===== */
@@ -145,7 +144,7 @@ function tocarSino() {
     const g = audioCtx.createGain();
     o.type = "sine";
     o.frequency.value = 1320;
-    g.gain.setValueAtTime(0.3, audioCtx.currentTime);
+    g.gain.setValueAtTime(0.25, audioCtx.currentTime);
     g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.2);
     o.connect(g);
     g.connect(audioCtx.destination);
@@ -162,19 +161,19 @@ function alternarSom() {
 }
 
 function atualizarBotaoSom() {
-  document.getElementById("som").textContent = somLigado ? "🔔" : "🔕";
+  document.getElementById("som").innerHTML = ARTE.sino(somLigado);
 }
 
-/* ===== confete e prêmio ===== */
+/* ===== confete e aviso de prêmio ===== */
 function confete() {
-  const cores = ["#e53935", "#ffd54f", "#43a047", "#ffffff", "#42a5f5"];
-  for (let i = 0; i < 120; i++) {
+  const cores = ["#c9a227", "#e8c766", "#9e1b1b", "#f7f1e1", "#2e7d4f"];
+  for (let i = 0; i < 60; i++) {
     const p = document.createElement("div");
     p.className = "conf";
     p.style.left = Math.random() * 100 + "vw";
     p.style.background = cores[i % cores.length];
-    p.style.animationDuration = (2 + Math.random() * 2.5) + "s";
-    p.style.animationDelay = Math.random() + "s";
+    p.style.animationDuration = (2.5 + Math.random() * 2) + "s";
+    p.style.animationDelay = Math.random() * 0.8 + "s";
     document.body.appendChild(p);
     setTimeout(() => p.remove(), 5000);
   }
@@ -183,9 +182,10 @@ function confete() {
 let timerOverlay = null;
 function mostrarPremio(tipo, vencedor) {
   const eu = cartela && vencedor === cartela.nome;
+  document.getElementById("selo").innerHTML = ARTE.presente;
   document.getElementById("msgPremio").innerHTML = eu
-    ? `Parabéns, você ganhou: ${PREMIOS[tipo]}! 🎉`
-    : `${esc(vencedor)} ganhou: ${PREMIOS[tipo]} 🎁`;
+    ? `Parabéns, você ganhou <b>${PREMIOS[tipo]}</b>`
+    : `${esc(vencedor)} ganhou <b>${PREMIOS[tipo]}</b>`;
   document.getElementById("overlay").classList.add("ativo");
   confete();
   tocarSino();
@@ -328,17 +328,24 @@ function render() {
 function listaPremios() {
   return ORDEM_PREMIOS.map(t => {
     const p = premios[t];
-    return `🎁 ${PREMIOS[t]}: ${p ? "✔ " + esc(p.vencedor) : "aguardando"}`;
+    return `${PREMIOS[t]}: ${p ? "<b>" + esc(p.vencedor) + "</b>" : "aguardando"}`;
   }).join("<br>");
+}
+
+function cabecalho() {
+  return `
+    <h1 class="titulo">Bingo de Natal</h1>
+    <p class="subtitulo">Natal em família</p>
+    <div class="filete"></div>`;
 }
 
 function telaEntrada() {
   app.innerHTML = `
-    <h1 class="titulo">Bingo de Natal</h1>
+    ${cabecalho()}
     <div class="card">
-      <p>Digite seu nome para pegar sua cartela 🎄</p>
+      <p>Digite seu nome para receber sua cartela</p>
       <input id="nome" placeholder="Seu nome" maxlength="30" onkeydown="if(event.key==='Enter')entrar(this.value)">
-      <button class="principal" onclick="entrar(document.getElementById('nome').value)">Entrar</button>
+      <button class="principal" onclick="entrar(document.getElementById('nome').value)">ENTRAR</button>
     </div>`;
 }
 
@@ -346,21 +353,22 @@ function telaJogador() {
   const { u, novo } = novoNumero();
   const letras = ["B", "I", "N", "G", "O"].map(l => `<div>${l}</div>`).join("");
   const celulas = cartela.numeros.map(v => {
-    if (v === 0) return `<div class="c livre">★</div>`;
+    if (v === 0) return `<div class="c livre">${ARTE.estrela}</div>`;
     if (marcado(v)) return `<div class="c marc${novo && v === u ? " novo" : ""}">${v}</div>`;
     return `<div class="c">${v}</div>`;
   }).join("");
   app.innerHTML = `
-    <h1 class="titulo">Bingo de Natal</h1>
-    <p>Olá, ${esc(cartela.nome)}! 🎅</p>
+    ${cabecalho()}
+    <p>Olá, ${esc(cartela.nome)}</p>
     <div class="ultimo${novo ? " novo" : ""}">${u === null ? "–" : u}</div>
-    <p>Números sorteados: ${sorteados.length}</p>
+    <p class="subtitulo">Números sorteados: ${sorteados.length}</p>
     <div class="card">
       <div class="letras">${letras}</div>
       <div class="cartela">${celulas}</div>
     </div>
-    <button class="principal" onclick="gritarBingo()">BINGO! 🔔</button>
+    <button class="principal" onclick="gritarBingo()">BINGO</button>
     <div class="card premios">${listaPremios()}</div>`;
+  atualizarBotaoSom();
 }
 
 function telaAnfitriao() {
@@ -371,17 +379,18 @@ function telaAnfitriao() {
     botoes += `<button ${saiu ? "disabled" : `onclick="sortear(${n})"`}>${n}</button>`;
   }
   app.innerHTML = `
-    <h1 class="titulo">🎅 Anfitrião</h1>
-    <p>Toque no número que saiu do brinquedo</p>
+    ${cabecalho()}
+    <p class="subtitulo">Anfitrião</p>
     <div class="ultimo${novo ? " novo" : ""}">${u === null ? "–" : u}</div>
-    <p>Sorteados: ${sorteados.length}/75</p>
+    <p class="subtitulo">Sorteados: ${sorteados.length} de 75</p>
     <div class="card"><div class="hgrid">${botoes}</div></div>
-    <button class="sec" onclick="desfazer()">↩ Desfazer último número</button>
+    <button class="sec" onclick="desfazer()">Desfazer último número</button>
     <button class="sec" onclick="reiniciar()">Reiniciar bingo</button>
     <div class="card premios">${listaPremios()}</div>`;
+  atualizarBotaoSom();
 }
 
-criarEfeitos();
+criarFundo();
 atualizarBotaoSom();
 render();
 </script>
